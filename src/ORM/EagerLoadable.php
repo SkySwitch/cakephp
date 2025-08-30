@@ -133,14 +133,29 @@ class EagerLoadable
     public function __construct(string $name, array $config = [])
     {
         $this->_name = $name;
-        $allowed = [
-            'associations', 'instance', 'config', 'canBeJoined',
-            'aliasPath', 'propertyPath', 'forMatching', 'targetProperty',
-        ];
-        foreach ($allowed as $property) {
-            if (isset($config[$property])) {
-                $this->{'_' . $property} = $config[$property];
-            }
+        if (isset($config['associations'])) {
+            $this->_associations = $config['associations'];
+        }
+        if (isset($config['instance'])) {
+            $this->_instance = $config['instance'];
+        }
+        if (isset($config['config'])) {
+            $this->_config = $config['config'];
+        }
+        if (isset($config['canBeJoined'])) {
+            $this->_canBeJoined = $config['canBeJoined'];
+        }
+        if (isset($config['aliasPath'])) {
+            $this->_aliasPath = $config['aliasPath'];
+        }
+        if (isset($config['propertyPath'])) {
+            $this->_propertyPath = $config['propertyPath'];
+        }
+        if (isset($config['forMatching'])) {
+            $this->_forMatching = $config['forMatching'];
+        }
+        if (isset($config['targetProperty'])) {
+            $this->_targetProperty = $config['targetProperty'];
         }
     }
 

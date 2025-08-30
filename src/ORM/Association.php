@@ -213,22 +213,35 @@ abstract class Association
     {
         $this->_sourceTable = $sourceTable;
 
-        $defaults = [
-            'cascadeCallbacks',
-            'className',
-            'conditions',
-            'dependent',
-            'finder',
-            'bindingKey',
-            'foreignKey',
-            'joinType',
-            'tableLocator',
-            'targetTable',
-        ];
-        foreach ($defaults as $property) {
-            if (isset($options[$property])) {
-                $this->{'_' . $property} = $options[$property];
-            }
+        if (isset($options['cascadeCallbacks'])) {
+            $this->_cascadeCallbacks = $options['cascadeCallbacks'];
+        }
+        if (isset($options['className'])) {
+            $this->_className = $options['className'];
+        }
+        if (isset($options['conditions'])) {
+            $this->_conditions = $options['conditions'];
+        }
+        if (isset($options['dependent'])) {
+            $this->_dependent = $options['dependent'];
+        }
+        if (isset($options['finder'])) {
+            $this->_finder = $options['finder'];
+        }
+        if (isset($options['bindingKey'])) {
+            $this->_bindingKey = $options['bindingKey'];
+        }
+        if (isset($options['foreignKey'])) {
+            $this->_foreignKey = $options['foreignKey'];
+        }
+        if (isset($options['joinType'])) {
+            $this->_joinType = $options['joinType'];
+        }
+        if (isset($options['tableLocator'])) {
+            $this->_tableLocator = $options['tableLocator'];
+        }
+        if (isset($options['targetTable'])) {
+            $this->_targetTable = $options['targetTable'];
         }
 
         if (isset($options['propertyName'])) {
